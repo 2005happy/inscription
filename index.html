@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription des Étudiants — Registre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1B2D;
+    --bg-deep: #0A1420;
+    --surface: #16243B;
+    --surface-2: #1D3050;
+    --line: rgba(245,243,236,0.10);
+    --gold: #E8A33D;
+    --gold-soft: rgba(232,163,61,0.14);
+    --teal: #3FA796;
+    --teal-soft: rgba(63,167,150,0.14);
+    --text: #F5F3EC;
+    --muted: #8CA0BC;
+    --danger: #E2574C;
+    --radius: 16px;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 90% -10%, rgba(63,167,150,0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(232,163,61,0.08), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  a{ color: inherit; }
+  button{ font-family: inherit; }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 28px 24px 20px;
+    max-width: 1180px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand-mark{
+    width:40px; height:40px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, var(--gold), #c97f22);
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-display);
+    font-weight:700;
+    color: var(--bg-deep);
+    font-size: 18px;
+  }
+  .brand-name{
+    font-family: var(--font-display);
+    font-weight:600;
+    font-size: 19px;
+    letter-spacing: 0.2px;
+  }
+  .brand-sub{
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .header-tag{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--teal);
+    border: 1px solid rgba(63,167,150,0.35);
+    background: var(--teal-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 56px 0 40px;
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 44px;
+  }
+  .hero-eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .hero h1{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(32px, 5vw, 52px);
+    margin: 0;
+    max-width: 720px;
+    line-height: 1.08;
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .hero p{
+    color: var(--muted);
+    max-width: 560px;
+    font-size: 15.5px;
+    margin: 0;
+  }
+
+  /* ---------- Layout grid ---------- */
+  .layout-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items:start;
+  }
+  @media (max-width: 920px){
+    .layout-grid{ grid-template-columns: 1fr; }
+  }
+
+  .panel{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .panel + .panel{ margin-top: 24px; }
+
+  .panel-title{
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .panel-desc{
+    color: var(--muted);
+    font-size: 13.5px;
+    margin: 0 0 22px;
+  }
+
+  /* ---------- Form ---------- */
+  .field-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field.full{ grid-column: 1 / -1; }
+  .field label{
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+  .field input, .field select{
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 14.5px;
+    font-family: var(--font-body);
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus, .field select:focus{
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+  .field select{ appearance: none; cursor:pointer; }
+  .field-note{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--teal);
+  }
+
+  .btn{
+    border:none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-weight: 600;
+    font-size: 14.5px;
+    cursor:pointer;
+    transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{ transform: translateY(1px); }
+  .btn-add{
+    background: var(--teal);
+    color: #06201B;
+    margin-top: 20px;
+  }
+  .btn-add:hover{ filter: brightness(1.08); }
+
+  .btn-pay{
+    width:100%;
+    background: linear-gradient(135deg, var(--gold), #c97f22);
+    color: var(--bg-deep);
+    font-size: 16px;
+    padding: 16px 20px;
+    margin-top: 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    box-shadow: 0 8px 24px rgba(232,163,61,0.25);
+  }
+  .btn-pay:hover:not(:disabled){ filter: brightness(1.06); box-shadow: 0 10px 30px rgba(232,163,61,0.35); }
+  .btn-pay:disabled{
+    background: var(--surface-2);
+    color: var(--muted);
+    box-shadow:none;
+    cursor:not-allowed;
+  }
+
+  /* ---------- Student cards / summary ---------- */
+  .student-list{
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .student-card{
+    position:relative;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 16px 16px 14px 54px;
+    animation: fadeIn .35s ease;
+  }
+  @keyframes fadeIn{
+    from{ opacity:0; transform: translateY(6px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  .student-badge{
+    position:absolute;
+    left:14px; top:16px;
+    width:28px; height:28px;
+    border-radius:50%;
+    background: var(--gold-soft);
+    border: 1px solid rgba(232,163,61,0.4);
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight:600;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .student-top{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 10px;
+  }
+  .student-name{
+    font-weight:600;
+    font-size: 15px;
+  }
+  .student-meta{
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 2px;
+    line-height:1.6;
+  }
+  .student-formation{
+    margin-top: 10px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  .student-formation .sub{ color: var(--gold); font-weight:600; }
+  .remove-btn{
+    background: transparent;
+    border: 1px solid rgba(226,87,76,0.4);
+    color: var(--danger);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor:pointer;
+  }
+  .remove-btn:hover{ background: rgba(226,87,76,0.12); }
+
+  .empty-state{
+    text-align:center;
+    color: var(--muted);
+    font-size: 13.5px;
+    padding: 26px 10px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+  }
+
+  /* ---------- Seal / total ---------- */
+  .total-row{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    margin-top: 4px;
+  }
+  .total-label{
+    font-size: 12.5px;
+    color: var(--muted);
+    text-transform:uppercase;
+    letter-spacing: 0.6px;
+  }
+  .seal{
+    width: 86px; height:86px;
+    border-radius:50%;
+    border: 2px dashed var(--gold);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    transform: rotate(-6deg);
+    color: var(--gold);
+    font-family: var(--font-mono);
+  }
+  .seal .amount{ font-size: 13px; font-weight:700; line-height:1.1; text-align:center; }
+  .seal .curr{ font-size: 9px; letter-spacing:1px; margin-top:2px; }
+
+  /* ---------- Payment method ---------- */
+  .payment-method{
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .method-options{
+    display:flex;
+    gap: 10px;
+  }
+  .method-option{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 10px;
+    font-size: 13.5px;
+    cursor:pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .method-option input{ accent-color: var(--gold); }
+  .method-option:has(input:checked){
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .lumicash-field{
+    margin-top: 14px;
+  }
+  .lumicash-field .field-note{ margin-top: 6px; display:block; }
+
+  /* ---------- Weather ---------- */
+  .weather-search{
+    display:flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .weather-search input{
+    flex:1;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    font-family: var(--font-body);
+    outline:none;
+    min-width: 0;
+  }
+  .weather-search input:focus{
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px var(--teal-soft);
+  }
+  .weather-search button{
+    background: var(--teal);
+    border:none;
+    color: #06201B;
+    border-radius: 9px;
+    padding: 0 14px;
+    cursor:pointer;
+    font-size: 14px;
+    flex-shrink:0;
+  }
+  .weather-search button:hover{ filter: brightness(1.08); }
+  .weather-error{
+    color: var(--danger);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    margin: -8px 0 12px;
+  }
+
+  .weather-card{
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    display:flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .weather-top{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+  }
+  .weather-city{
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight:600;
+  }
+  .weather-country{
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .weather-icon{ font-size: 40px; line-height:1; }
+  .weather-main{
+    display:flex;
+    align-items:baseline;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .weather-temp{
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight:700;
+  }
+  .weather-cond{
+    color: var(--teal);
+    font-size: 14px;
+    font-weight:500;
+  }
+  .weather-foot{
+    color: var(--muted);
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    margin-top: 10px;
+  }
+  .weather-loading{
+    color: var(--muted);
+    font-size: 13px;
+    font-family: var(--font-mono);
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    text-align:center;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding-top: 50px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-mark">E</div>
+    <div>
+      <div class="brand-name">Registre des Inscriptions</div>
+      <div class="brand-sub">Centre de Formation</div>
+    </div>
+  </div>
+  <div class="header-tag">Bujumbura · Burundi</div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="hero-eyebrow">Formulaire officiel</div>
+    <h1>Inscrivez vos <em>étudiants</em> en quelques minutes.</h1>
+    <p>Ajoutez chaque étudiant, choisissez sa formation, vérifiez le récapitulatif, puis envoyez la commande directement par WhatsApp.</p>
+  </section>
+
+  <div class="layout-grid">
+
+    <!-- ================= FORM COLUMN ================= -->
+    <div class="col-left">
+      <div class="panel">
+        <div class="panel-title">Ajouter un étudiant</div>
+        <p class="panel-desc">Renseignez les informations de l'étudiant et la formation choisie.</p>
+
+        <form id="student-form">
+          <div class="field-grid">
+            <div class="field">
+              <label for="nom">Nom</label>
+              <input type="text" id="nom" required placeholder="Ex : Ndayishimiye">
+            </div>
+            <div class="field">
+              <label for="prenom">Prénom</label>
+              <input type="text" id="prenom" required placeholder="Ex : Aline">
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" required placeholder="exemple@mail.com">
+            </div>
+            <div class="field">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" required placeholder="+257 79 000 000">
+            </div>
+
+            <div class="field">
+              <label for="naissance">Date de naissance</label>
+              <input type="date" id="naissance">
+            </div>
+            <div class="field">
+              <label for="niveau">Niveau d'études</label>
+              <select id="niveau">
+                <option value="Primaire">Primaire</option>
+                <option value="Secondaire" selected>Secondaire</option>
+                <option value="Universitaire">Universitaire</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="ville">Ville / Commune</label>
+              <input type="text" id="ville" placeholder="Ex : Bujumbura, Mairie">
+            </div>
+
+            <div class="field">
+              <label for="formation">Formation choisie</label>
+              <select id="formation">
+                <option value="Formation Informatique de base" data-prix="50000">Informatique de base — 50 000 FBU</option>
+                <option value="Formation Anglais Intensif" data-prix="35000">Anglais Intensif — 35 000 FBU</option>
+                <option value="Formation Comptabilité & Gestion" data-prix="45000">Comptabilité & Gestion — 45 000 FBU</option>
+                <option value="Formation Couture & Mode" data-prix="30000">Couture & Mode — 30 000 FBU</option>
+                <option value="Formation Entrepreneuriat" data-prix="40000">Entrepreneuriat — 40 000 FBU</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quantite">Quantité (places)</label>
+              <input type="number" id="quantite" min="1" value="1">
+            </div>
+
+            <div class="field full">
+              <span class="field-note" id="prix-preview">Prix unitaire : 50 000 FBU</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-add">+ Ajouter cet étudiant à la commande</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= SUMMARY COLUMN ================= -->
+    <div class="col-right">
+      <div class="panel">
+        <div class="panel-title">Récapitulatif de la commande</div>
+        <p class="panel-desc">Étudiants inscrits et montant total à payer.</p>
+
+        <div class="student-list" id="student-list">
+          <div class="empty-state" id="empty-state">Aucun étudiant ajouté pour le moment.</div>
+        </div>
+
+        <div class="total-row">
+          <div>
+            <div class="total-label">Montant total</div>
+            <div class="field-note" id="total-count">0 étudiant(s)</div>
+          </div>
+          <div class="seal">
+            <div class="amount" id="seal-amount">0</div>
+            <div class="curr">FBU</div>
+          </div>
+        </div>
+
+        <div class="payment-method">
+          <div class="total-label" style="margin-bottom:10px;">Mode de paiement</div>
+          <div class="method-options">
+            <label class="method-option">
+              <input type="radio" name="payment-method" value="whatsapp" checked>
+              <span>💬 WhatsApp</span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="payment-method" value="lumicash">
+              <span>📱 Lumicash</span>
+            </label>
+          </div>
+
+          <div class="field lumicash-field" id="lumicash-field" style="display:none;">
+            <label for="lumicash-numero">Votre numéro Lumicash</label>
+            <input type="tel" id="lumicash-numero" placeholder="+257 79 000 000">
+            <span class="field-note">Merchant Lumicash : <strong id="lumicash-merchant-number">+257 61 999 652</strong></span>
+          </div>
+        </div>
+
+        <button class="btn btn-pay" id="pay-btn" disabled>
+          🟢 Payer maintenant via WhatsApp
+        </button>
+      </div>
+
+      <!-- ================= WEATHER ================= -->
+      <div class="weather-card" id="weather-card">
+        <div class="weather-search">
+          <input type="text" id="weather-search-input" placeholder="Rechercher une ville ou un pays...">
+          <button type="button" id="weather-search-btn">🔍</button>
+        </div>
+        <div class="weather-top">
+          <div>
+            <div class="weather-city" id="weather-city">Bujumbura</div>
+            <div class="weather-country" id="weather-country">Burundi</div>
+          </div>
+          <div class="weather-icon" id="weather-icon">⏳</div>
+        </div>
+        <div class="weather-main">
+          <div class="weather-temp" id="weather-temp">--°</div>
+          <div class="weather-cond" id="weather-cond">Chargement...</div>
+        </div>
+        <div class="weather-foot" id="weather-foot">Source : Open-Meteo</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="site-footer">Registre des Inscriptions — Bujumbura, Burundi</div>
+</div>
+
+<script>
+  // ============================================================
+  //  DONNÉES & ÉTAT
+  // ============================================================
+  const students = [];
+  let counter = 0;
+
+  const form = document.getElementById('student-form');
+  const formationSelect = document.getElementById('formation');
+  const quantiteInput = document.getElementById('quantite');
+  const prixPreview = document.getElementById('prix-preview');
+  const studentList = document.getElementById('student-list');
+  const emptyState = document.getElementById('empty-state');
+  const totalCount = document.getElementById('total-count');
+  const sealAmount = document.getElementById('seal-amount');
+  const payBtn = document.getElementById('pay-btn');
+
+  function formatFBU(n){
+    return n.toLocaleString('fr-FR').replace(/,/g, ' ') + ' FBU';
+  }
+
+  function currentUnitPrice(){
+    const opt = formationSelect.options[formationSelect.selectedIndex];
+    return parseInt(opt.getAttribute('data-prix'), 10);
+  }
+
+  function updatePrixPreview(){
+    prixPreview.textContent = 'Prix unitaire : ' + formatFBU(currentUnitPrice());
+  }
+  formationSelect.addEventListener('change', updatePrixPreview);
+  updatePrixPreview();
+
+  // ============================================================
+  //  ENREGISTREMENT DANS GOOGLE SHEET
+  //  ------------------------------------------------------------
+  //  1. Créez un Google Sheet, ajoutez une feuille avec des en-têtes
+  //     (Date, Nom, Prénom, Email, Téléphone, Naissance, Niveau,
+  //      Ville, Formation, Prix unitaire, Quantité, Total).
+  //  2. Dans ce Sheet : Extensions > Apps Script, collez ce code :
+  //
+  //     function doPost(e) {
+  //       var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  //       var data = JSON.parse(e.postData.contents);
+  //       sheet.appendRow([
+  //         new Date(), data.nom, data.prenom, data.email, data.telephone,
+  //         data.naissance, data.niveau, data.ville, data.formation,
+  //         data.prixUnitaire, data.quantite, data.total
+  //       ]);
+  //       return ContentService.createTextOutput(JSON.stringify({status:"ok"}))
+  //         .setMimeType(ContentService.MimeType.JSON);
+  //     }
+  //
+  //  3. Déployez : Déployer > Nouveau déploiement > Type "Application Web"
+  //     - Exécuter en tant que : Moi
+  //     - Qui a accès : Tout le monde
+  //  4. Copiez l'URL générée et collez-la ci-dessous, à la place du texte
+  //     "COLLEZ_ICI_VOTRE_URL_GOOGLE_APPS_SCRIPT".
+  // ============================================================
+  const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw3khH-numxqRYX_91LOukZMueU7nUIIgELXooCOqKl9o_3rIT6TdYFP9jFhiJdmhpF/exec';
+
+  function saveToGoogleSheet(student){
+    if(!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.indexOf('COLLEZ_ICI') !== -1){
+      return; // Aucune URL configurée : on n'envoie rien pour l'instant.
+    }
+    fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(student)
+    }).catch(() => {
+      // Échec silencieux : l'étudiant reste bien enregistré localement
+      // dans le récapitulatif même si l'envoi au Sheet échoue.
+    });
+  }
+
+  // ============================================================
+  //  AJOUT D'UN ÉTUDIANT
+  // ============================================================
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const nom = document.getElementById('nom').value.trim();
+    const prenom = document.getElementById('prenom').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const telephone = document.getElementById('telephone').value.trim();
+    const naissance = document.getElementById('naissance').value;
+    const niveau = document.getElementById('niveau').value;
+    const ville = document.getElementById('ville').value.trim();
+    const formationOpt = formationSelect.options[formationSelect.selectedIndex];
+    const formation = formationOpt.value;
+    const prixUnitaire = parseInt(formationOpt.getAttribute('data-prix'), 10);
+    const quantite = Math.max(1, parseInt(quantiteInput.value, 10) || 1);
+    const total = prixUnitaire * quantite;
+
+    counter += 1;
+    const newStudent = {
+      id: counter, nom, prenom, email, telephone, naissance,
+      niveau, ville, formation, prixUnitaire, quantite, total
+    };
+    students.push(newStudent);
+    saveToGoogleSheet(newStudent);
+
+    renderStudents();
+    form.reset();
+    quantiteInput.value = 1;
+    updatePrixPreview();
+  });
+
+  // ============================================================
+  //  SUPPRESSION D'UN ÉTUDIANT
+  // ============================================================
+  function removeStudent(id){
+    const idx = students.findIndex(s => s.id === id);
+    if(idx !== -1){
+      students.splice(idx, 1);
+      renderStudents();
+    }
+  }
+
+  // ============================================================
+  //  AFFICHAGE DU RÉCAPITULATIF
+  // ============================================================
+  function renderStudents(){
+    studentList.innerHTML = '';
+
+    if(students.length === 0){
+      studentList.appendChild(emptyState);
+      payBtn.disabled = true;
+    } else {
+      students.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'student-card';
+        card.innerHTML = `
+          <div class="student-badge">${i + 1}</div>
+          <div class="student-top">
+            <div>
+              <div class="student-name">${s.prenom} ${s.nom}</div>
+              <div class="student-meta">
+                ${s.email} · ${s.telephone}<br>
+                ${s.niveau}${s.ville ? ' · ' + s.ville : ''}
+              </div>
+            </div>
+            <button class="remove-btn" data-id="${s.id}">Retirer</button>
+          </div>
+          <div class="student-formation">
+            <span>${s.formation} × ${s.quantite}</span>
+            <span class="sub">${formatFBU(s.total)}</span>
+          </div>
+        `;
+        studentList.appendChild(card);
+      });
+      payBtn.disabled = false;
+    }
+
+    studentList.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', () => removeStudent(parseInt(btn.getAttribute('data-id'), 10)));
+    });
+
+    const grandTotal = students.reduce((sum, s) => sum + s.total, 0);
+    sealAmount.textContent = grandTotal.toLocaleString('fr-FR').replace(/,/g, ' ');
+    totalCount.textContent = students.length + ' étudiant(s)';
+  }
+
+  // ============================================================
+  //  MODE DE PAIEMENT — WhatsApp / Lumicash
+  // ============================================================
+  const LUMICASH_MERCHANT_NUMBER = '+257 61 999 652'; // Modifiez ici le numéro Lumicash du marchand
+  const lumicashField = document.getElementById('lumicash-field');
+  const lumicashNumeroInput = document.getElementById('lumicash-numero');
+  const paymentRadios = document.querySelectorAll('input[name="payment-method"]');
+
+  document.getElementById('lumicash-merchant-number').textContent = LUMICASH_MERCHANT_NUMBER;
+
+  function currentPaymentMethod(){
+    const checked = document.querySelector('input[name="payment-method"]:checked');
+    return checked ? checked.value : 'whatsapp';
+  }
+
+  function updatePayButtonLabel(){
+    const method = currentPaymentMethod();
+    if(method === 'lumicash'){
+      lumicashField.style.display = 'flex';
+      payBtn.textContent = '📱 Payer maintenant via Lumicash';
+    } else {
+      lumicashField.style.display = 'none';
+      payBtn.textContent = '🟢 Payer maintenant via WhatsApp';
+    }
+  }
+  paymentRadios.forEach(r => r.addEventListener('change', updatePayButtonLabel));
+  updatePayButtonLabel();
+
+  // ============================================================
+  //  BOUTON "PAYER MAINTENANT" -> WHATSAPP (avec ou sans Lumicash)
+  // ============================================================
+  const WHATSAPP_NUMBER = '25761999652'; // +257 61 999 652 (sans espaces ni "+")
+
+  payBtn.addEventListener('click', function(){
+    if(students.length === 0) return;
+
+    const method = currentPaymentMethod();
+    const lumicashNumero = lumicashNumeroInput.value.trim();
+
+    let message = 'Nouvelle inscription — Centre de Formation\n\n';
+
+    students.forEach((s, i) => {
+      message += `Étudiant ${i + 1}\n`;
+      message += `Nom : ${s.nom}\n`;
+      message += `Prénom : ${s.prenom}\n`;
+      message += `Email : ${s.email}\n`;
+      message += `Téléphone : ${s.telephone}\n`;
+      if(s.naissance) message += `Date de naissance : ${s.naissance}\n`;
+      message += `Niveau : ${s.niveau}\n`;
+      if(s.ville) message += `Ville : ${s.ville}\n`;
+      message += `Formation : ${s.formation}\n`;
+      message += `Prix unitaire : ${formatFBU(s.prixUnitaire)}\n`;
+      message += `Quantité : ${s.quantite}\n`;
+      message += `Sous-total : ${formatFBU(s.total)}\n`;
+      message += '\n';
+    });
+
+    const grandTotal = students.reduce((sum, s) => sum + s.total, 0);
+    message += `TOTAL GÉNÉRAL : ${formatFBU(grandTotal)}\n`;
+
+    if(method === 'lumicash'){
+      message += `\nMode de paiement : Lumicash\n`;
+      message += `Numéro Lumicash de l'étudiant/payeur : ${lumicashNumero || 'non renseigné'}\n`;
+      message += `Numéro Lumicash marchand à créditer : ${LUMICASH_MERCHANT_NUMBER}`;
+    } else {
+      message += `\nMode de paiement : WhatsApp / Espèces`;
+    }
+
+    const encodedMessage = encodeURIComponent(message);
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+    window.open(url, '_blank');
+  });
+
+  // ============================================================
+  //  MÉTÉO — BUJUMBURA
+  //  API utilisée : Open-Meteo (gratuite, sans clé API requise)
+  //  ------------------------------------------------------------
+  //  Si vous préférez utiliser OpenWeatherMap à la place, remplacez
+  //  la fonction fetchWeather() ci-dessous par un appel à :
+  //  https://api.openweathermap.org/data/2.5/weather?lat=-3.3822&lon=29.3644&units=metric&appid=VOTRE_CLE_API
+  //  -> Ajoutez votre clé API UNIQUEMENT côté serveur ou dans une
+  //     variable d'environnement, jamais en clair dans un fichier
+  //     public. Exemple : const OPENWEATHER_API_KEY = "AJOUTEZ_VOTRE_CLE_ICI";
+  // ============================================================
+  const WEATHER_CODES = {
+    0: ['Ciel dégagé', '☀️'],
+    1: ['Plutôt dégagé', '🌤️'],
+    2: ['Partiellement nuageux', '⛅'],
+    3: ['Couvert', '☁️'],
+    45: ['Brouillard', '🌫️'],
+    48: ['Brouillard givrant', '🌫️'],
+    51: ['Bruine légère', '🌦️'],
+    53: ['Bruine', '🌦️'],
+    55: ['Bruine dense', '🌧️'],
+    61: ['Pluie légère', '🌧️'],
+    63: ['Pluie', '🌧️'],
+    65: ['Pluie forte', '🌧️'],
+    80: ['Averses légères', '🌦️'],
+    81: ['Averses', '🌧️'],
+    82: ['Averses violentes', '⛈️'],
+    95: ['Orage', '⛈️'],
+    96: ['Orage avec grêle', '⛈️'],
+    99: ['Orage violent', '⛈️']
+  };
+
+  const weatherCityEl = document.getElementById('weather-city');
+  const weatherCountryEl = document.getElementById('weather-country');
+  const weatherTempEl = document.getElementById('weather-temp');
+  const weatherCondEl = document.getElementById('weather-cond');
+  const weatherIconEl = document.getElementById('weather-icon');
+  const weatherFootEl = document.getElementById('weather-foot');
+  const weatherSearchInput = document.getElementById('weather-search-input');
+  const weatherSearchBtn = document.getElementById('weather-search-btn');
+  let weatherErrorEl = null;
+
+  function clearWeatherError(){
+    if(weatherErrorEl){
+      weatherErrorEl.remove();
+      weatherErrorEl = null;
+    }
+  }
+
+  function showWeatherError(msg){
+    clearWeatherError();
+    weatherErrorEl = document.createElement('div');
+    weatherErrorEl.className = 'weather-error';
+    weatherErrorEl.textContent = msg;
+    document.querySelector('.weather-search').insertAdjacentElement('afterend', weatherErrorEl);
+  }
+
+  // Récupère la météo actuelle pour des coordonnées données et met à jour l'affichage
+  async function fetchWeather(lat, lon, cityName, countryName){
+    weatherIconEl.textContent = '⏳';
+    weatherCondEl.textContent = 'Chargement...';
+
+    try {
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+      if(!res.ok) throw new Error('Réponse météo invalide');
+      const data = await res.json();
+      const cw = data.current_weather;
+
+      const [label, icon] = WEATHER_CODES[cw.weathercode] || ['Conditions variables', '🌡️'];
+
+      weatherCityEl.textContent = cityName;
+      weatherCountryEl.textContent = countryName;
+      weatherTempEl.textContent = Math.round(cw.temperature) + '°C';
+      weatherCondEl.textContent = label;
+      weatherIconEl.textContent = icon;
+      weatherFootEl.textContent = 'Mis à jour à ' + cw.time.slice(11, 16) + ' · Source : Open-Meteo';
+    } catch (err){
+      weatherTempEl.textContent = '--°';
+      weatherCondEl.textContent = 'Météo indisponible';
+      weatherIconEl.textContent = '⚠️';
+      weatherFootEl.textContent = 'Impossible de récupérer la météo pour le moment.';
+    }
+  }
+
+  // Recherche les coordonnées d'une ville/pays tapée par l'utilisateur
+  // puis affiche sa météo (API de géocodage Open-Meteo, gratuite, sans clé)
+  async function searchWeatherByPlace(query){
+    if(!query || !query.trim()) return;
+    clearWeatherError();
+    weatherIconEl.textContent = '⏳';
+    weatherCondEl.textContent = 'Recherche...';
+
+    try {
+      const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query.trim())}&count=1&language=fr&format=json`);
+      if(!geoRes.ok) throw new Error('Erreur de géocodage');
+      const geoData = await geoRes.json();
+
+      if(!geoData.results || geoData.results.length === 0){
+        showWeatherError('Aucun lieu trouvé pour « ' + query + ' ». Essayez un autre nom.');
+        weatherCondEl.textContent = 'Introuvable';
+        weatherIconEl.textContent = '❓';
+        return;
+      }
+
+      const place = geoData.results[0];
+      const cityName = place.name;
+      const countryName = place.country || '';
+      fetchWeather(place.latitude, place.longitude, cityName, countryName);
+    } catch (err){
+      showWeatherError('Impossible de rechercher ce lieu pour le moment.');
+      weatherCondEl.textContent = 'Erreur';
+      weatherIconEl.textContent = '⚠️';
+    }
+  }
+
+  weatherSearchBtn.addEventListener('click', () => searchWeatherByPlace(weatherSearchInput.value));
+  weatherSearchInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      searchWeatherByPlace(weatherSearchInput.value);
+    }
+  });
+
+  // Météo par défaut au chargement : Bujumbura, Burundi
+  fetchWeather(-3.3822, 29.3644, 'Bujumbura', 'Burundi');
+</script>
+
+</body>
+</html>
